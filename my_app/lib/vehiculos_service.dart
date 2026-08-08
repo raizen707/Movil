@@ -8,7 +8,9 @@ class VehiculosService {
   static const _key = 'vehiculos';
 
   Future<List<Vehiculos>> getAll() async {
-    final prefs = await SharedPreferences.getInstance();
+    // Obtener todos los vehículos almacenados en SharedPreferences
+    final prefs =
+        await SharedPreferences.getInstance(); // SharedPreferences es una clase que permite almacenar datos de forma persistente en el dispositivo del usuario. Se utiliza para guardar configuraciones, preferencias y otros datos simples. En este caso, se está utilizando para almacenar la lista de vehículos.
     final raw = prefs.getString(_key);
     if (raw == null || raw.trim().isEmpty) return [];
 
