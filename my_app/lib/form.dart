@@ -28,6 +28,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
   bool camara = true;
 
   String? _editingId;
+  DateTime _fecha = DateTime.now();
   List<Vehiculos> _cotizaciones = [];
 
   @override
@@ -62,6 +63,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
   void _limpiarFormulario() {
     setState(() {
       _editingId = null;
+      _fecha = DateTime.now();
       nombre.clear();
       correo.clear();
       telefono.clear();
@@ -99,6 +101,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
       sunroof: sunroof,
       camara: camara,
       comentario: comentario.text,
+      fecha: _fecha,
     );
 
     try {
@@ -138,6 +141,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
       gps = vehiculo.gps;
       sunroof = vehiculo.sunroof;
       camara = vehiculo.camara;
+      _fecha = vehiculo.fecha;
     });
   }
 
@@ -163,13 +167,11 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Formulario de Registro de Cotización')),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
             TextField(
               controller: nombre,
               decoration: const InputDecoration(
@@ -341,6 +343,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
                     DataColumn(label: Text('Modelo')),
                     DataColumn(label: Text('Color')),
                     DataColumn(label: Text('Transmisión')),
+                    DataColumn(label: Text('Fecha')),
                     DataColumn(label: Text('Acciones')),
                   ],
                   rows: _cotizaciones
@@ -354,6 +357,11 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
                             DataCell(Text(c.modelo)),
                             DataCell(Text(c.color)),
                             DataCell(Text(c.transmision)),
+                            DataCell(Text(
+                              '${c.fecha.day.toString().padLeft(2, '0')}/'
+                              '${c.fecha.month.toString().padLeft(2, '0')}/'
+                              '${c.fecha.year}',
+                            )),
                             DataCell(
                               Row(
                                 mainAxisSize: MainAxisSize.min,
@@ -375,8 +383,7 @@ class _CotizacionesScreenState extends State<CotizacionesScreen> {
                       .toList(),
                 ),
               ),
-          ],
-        ),
+        ],
       ),
     );
   }

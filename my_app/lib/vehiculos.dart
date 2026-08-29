@@ -12,6 +12,7 @@ class Vehiculos {
   bool sunroof;
   bool camara;
   String comentario;
+  DateTime fecha;
 
   Vehiculos({
     required this.id,
@@ -27,6 +28,7 @@ class Vehiculos {
     required this.sunroof,
     required this.camara,
     required this.comentario,
+    required this.fecha,
   });
 
   factory Vehiculos.fromJson(Map<String, dynamic> json) {
@@ -44,6 +46,9 @@ class Vehiculos {
       sunroof: json['sunroof'] as bool,
       camara: json['camara'] as bool,
       comentario: json['comentario'] as String,
+      fecha: json['fecha'] != null
+          ? DateTime.parse(json['fecha'] as String)
+          : DateTime.now(),
     );
   }
 
@@ -62,6 +67,7 @@ class Vehiculos {
       'sunroof': sunroof,
       'camara': camara,
       'comentario': comentario,
+      'fecha': fecha.toIso8601String(),
     };
   }
 }
